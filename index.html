@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Penjualan Big Item & Fokus Kasir</title>
+<title>Penjualan Big Item & Fokus Kasir — Live</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -12,7 +12,7 @@
     --ink:#1d2a44; --ink-soft:#3a4866; --muted:#6b7488;
     --gold:#a9823f; --gold-soft:#c9a86a;
     --paper:#f6f2ea; --card:#ffffff; --line:#e5ddcc; --line-strong:#d6c9ae;
-    --tint:#faf7f1; --green:#2f6b4f; --green-tint:#e7f1ea; --grey-tint:#ece7dd;
+    --tint:#faf7f1; --green:#2f6b4f; --green-tint:#e7f1ea; --grey-tint:#ece7dd; --blue:#35588f; --blue-tint:#e8eef8;
   }
   *{box-sizing:border-box;}
   body{margin:0;background:var(--paper);color:var(--ink);
@@ -21,10 +21,22 @@
   header.masthead{background:linear-gradient(160deg,#22304f 0%,#1d2a44 62%,#2a3a5e 100%);
     color:#f7f1e4;border-radius:18px;padding:34px 36px 30px;box-shadow:0 14px 34px rgba(29,42,68,.18);}
   .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft);font-weight:600;margin:0 0 10px;}
-  h1{font-family:"Fraunces",Georgia,"Times New Roman",serif;font-weight:600;font-size:32px;line-height:1.2;margin:0 0 10px;letter-spacing:.01em;}
-  .subtitle{margin:0;color:#d8d2c4;font-size:14.5px;max-width:700px;}
+  h1{font-family:"Fraunces",Georgia,"Times New Roman",serif;font-weight:600;font-size:32px;line-height:1.2;margin:0 0 10px;}
+  .subtitle{margin:0;color:#d8d2c4;font-size:14.5px;max-width:720px;}
   .source-line{margin-top:16px;font-size:12.5px;color:#b9b2a1;border-top:1px solid rgba(201,168,106,.28);padding-top:12px;}
-  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:26px 0 30px;}
+  .toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0 4px;}
+  .live-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:600;}
+  .live-badge.on{background:var(--green-tint);color:var(--green);}
+  .live-badge.off{background:var(--grey-tint);color:var(--muted);}
+  .dot{width:8px;height:8px;border-radius:50%;background:currentColor;}
+  .live-badge.on .dot{animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%{opacity:1}50%{opacity:.35}100%{opacity:1}}
+  .btn{border:1px solid var(--line-strong);background:var(--card);color:var(--ink-soft);
+    padding:8px 15px;border-radius:10px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;
+    text-decoration:none;display:inline-block;}
+  .btn:hover{background:var(--tint);color:var(--ink);}
+  .stamp{font-size:12px;color:var(--muted);margin-left:auto;}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:18px 0 26px;}
   .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;}
   .kpi .label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:8px;}
   .kpi .value{font-family:"Fraunces",Georgia,serif;font-size:23px;font-weight:600;color:var(--ink);}
@@ -56,6 +68,8 @@
   tfoot td{background:#f1e9d9;font-weight:700;color:var(--ink);border-top:2px solid var(--line-strong);border-bottom:none;}
   .share{color:var(--gold);font-weight:600;}
   .date{font-variant-numeric:tabular-nums;color:var(--ink-soft);}
+  .banner{display:none;background:var(--blue-tint);color:var(--blue);border:1px solid #cdd9ee;
+    border-radius:12px;padding:12px 16px;font-size:12.5px;margin:14px 0 0;}
   footer.footnote{font-size:12.5px;color:var(--muted);margin-top:8px;}
   footer.footnote b{color:var(--ink-soft);}
   @media (max-width:820px){
@@ -63,6 +77,7 @@
     h1{font-size:26px;}
     .wrap{padding:24px 16px 40px;}
     header.masthead{padding:26px 22px;}
+    .stamp{margin-left:0;}
   }
 </style>
 </head>
@@ -72,13 +87,20 @@
   <header class="masthead">
     <p class="eyebrow">Rekap Penjualan &middot; Barang & Fokus Kasir</p>
     <h1>Penjualan Big Item dan Fokus Kasir</h1>
-    <p class="subtitle">Rekap 20 barang fokus besar, tanggal penjualan barang yang terjual, dan matriks qty-nilai tiga kasir per kategori item fokus kasir.</p>
-    <p class="source-line">Sumber data: tab &ldquo;COPAS SID&rdquo; &mdash; basis transaksi terjual (Qty positif); retur dan pembatalan tidak dijumlahkan sebagai penjualan.</p>
+    <p class="subtitle">Rekap 20 barang fokus, tanggal penjualan item terjual, dan matriks qty-sales tiga kasir per kategori item fokus kasir. Halaman membaca data tab COPAS SID secara langsung saat dimuat.</p>
+    <p class="source-line">Sumber: spreadsheet &ldquo;fokus area&rdquo; — tab COPAS SID, basis transaksi terjual (Qty positif); retur dan pembatalan tidak dijumlahkan.</p>
   </header>
+
+  <div class="toolbar">
+    <span id="liveBadge" class="live-badge off"><span class="dot"></span><span id="badgeText">Menghubungkan ke spreadsheet…</span></span>
+    <button class="btn" id="reloadBtn">Muat ulang data</button>
+    <a class="btn" id="inputBtn" href="https://docs.google.com/spreadsheets/d/12uiqWFeEquf_kbEOyxsRnKSKLGViIYMk9r4a0zYOAFo/edit?gid=880704438#gid=880704438" target="_blank" rel="noopener">Input Data SID</a>
+    <span class="stamp" id="stamp"></span>
+  </div>
+  <div class="banner" id="banner">Tidak dapat memuat spreadsheet langsung (pengaturan berbagi mungkin bukan &ldquo;Anyone with link&rdquo;). Menampilkan data cadangan terakhir; klik <b>Input Data SID</b> untuk membuka spreadsheet, tambahkan data di sana, lalu dashboard akan membacanya pada pembaruan berikutnya.</div>
 
   <div class="kpis" id="kpis"></div>
 
-  <!-- Tabel 1: Rekap 20 big item, tanpa kolom penjual -->
   <section class="block">
     <div class="block-head">
       <h2>Rekap 20 Big Item</h2>
@@ -87,24 +109,15 @@
     <div class="table-scroll">
       <table id="big">
         <caption>Daftar barang fokus dengan qty dan nilai penjualan; item tanpa transaksi tampil abu-abu.</caption>
-        <thead>
-          <tr>
-            <th class="num">No</th>
-            <th class="text">Kode Barang</th>
-            <th class="text">Nama Barang</th>
-            <th class="text">Departemen</th>
-            <th class="num">Qty</th>
-            <th class="num">Nilai Penjualan</th>
-            <th class="text">Status</th>
-          </tr>
-        </thead>
-        <tbody id="big-body"></tbody>
-        <tfoot id="big-foot"></tfoot>
+        <thead><tr>
+          <th class="num">No</th><th class="text">Kode Barang</th><th class="text">Nama Barang</th>
+          <th class="text">Departemen</th><th class="num">Qty</th><th class="num">Nilai Penjualan</th><th class="text">Status</th>
+        </tr></thead>
+        <tbody id="big-body"></tbody><tfoot id="big-foot"></tfoot>
       </table>
     </div>
   </section>
 
-  <!-- Tabel 2: tanggal penjualan item terjual -->
   <section class="block">
     <div class="block-head">
       <h2>Tanggal Penjualan Item Terjual</h2>
@@ -113,132 +126,211 @@
     <div class="table-scroll">
       <table id="sold">
         <caption>Baris kelompok menampilkan total barang; baris transaksi memuat penjual, tanggal, qty, dan nilai.</caption>
-        <thead>
-          <tr>
-            <th class="text">Penjual</th>
-            <th class="text">Tanggal Menjual</th>
-            <th class="num">Qty</th>
-            <th class="num">Nilai Penjualan</th>
-            <th class="num">Porsi Nilai</th>
-          </tr>
-        </thead>
+        <thead><tr>
+          <th class="text">Penjual</th><th class="text">Tanggal Menjual</th>
+          <th class="num">Qty</th><th class="num">Nilai Penjualan</th><th class="num">Porsi Nilai</th>
+        </tr></thead>
         <tbody id="sold-body"></tbody>
       </table>
     </div>
   </section>
 
-  <!-- Tabel 3: matriks 3 kasir per kategori item fokus kasir -->
   <section class="block">
     <div class="block-head">
       <h2>Matriks Kasir per Kategori Item Fokus Kasir</h2>
-      <span class="block-hint">Qty dan nilai (Sales) tiap kasir pada tiap kategori CCTV fokus kasir</span>
+      <span class="block-hint">Qty dan Sales tiap kasir pada tiap kategori CCTV fokus kasir</span>
     </div>
     <div class="table-scroll">
       <table id="matrix">
-        <caption>Baris = kasir; kolom = kategori item fokus kasir, masing-masing dengan Qty dan Nilai Penjualan.</caption>
-        <thead>
-          <tr id="m-top"></tr>
-          <tr id="m-sub"></tr>
-        </thead>
-        <tbody id="m-body"></tbody>
-        <tfoot id="m-foot"></tfoot>
+        <caption>Baris = kasir; kolom = kategori item fokus kasir, masing-masing dengan Qty dan Sales.</caption>
+        <thead><tr id="m-top"></tr><tr id="m-sub"></tr></thead>
+        <tbody id="m-body"></tbody><tfoot id="m-foot"></tfoot>
       </table>
     </div>
   </section>
 
   <footer class="footnote">
-    <b>Catatan:</b> angka hanya menghitung baris penjualan positif; baris minus (retur/void) dikeluarkan dari total. Sebagian besar big item belum memiliki transaksi pada data yang tersedia sehingga tampil 0 &mdash; bukan rumus yang rusak, melainkan belum ada penjualan barang tersebut.
+    <b>Catatan:</b> angka hanya menghitung baris penjualan positif; baris minus (retur/void) dikeluarkan dari total. Data diperbarui otomatis saat halaman dibuka dan setiap 10 detik, serta lewat tombol Muat ulang data — bukan perubahan langsung tanpa refresh (push) pada tabel sheet.
   </footer>
-
 </div>
 
 <script>
-const DATA = {"table1": [{"no": 1, "code": 294134, "name": "STORAGE 4 SHELF RACK 180X60X200CM YLWBLU", "dept": "Locker, Cabinet, & Racking", "qty": 0, "value": 0, "sold": false}, {"no": 2, "code": 313208, "name": "AWNING RETRACTABLE 395X250CM RED MAROON", "dept": "Outdoor Comfort", "qty": 0, "value": 0, "sold": false}, {"no": 3, "code": 10331834, "name": "MISTY FAN 26INC 60L 305W", "dept": "Fans & Air Treatment", "qty": 0, "value": 0, "sold": false}, {"no": 4, "code": 10487724, "name": "SLOW JUICER CHARCOAL H310A-BEC04CL", "dept": "Appliances", "qty": 0, "value": 0, "sold": false}, {"no": 5, "code": 10530500, "name": "FIRE SAFE METACEL MC-40PR BLACK", "dept": "Safes, Office, & Security Systems", "qty": 0, "value": 0, "sold": false}, {"no": 6, "code": 10573472, "name": "MULTI GYM 60KG HRGYM80L 3COL", "dept": "Sports", "qty": 0, "value": 0, "sold": false}, {"no": 7, "code": 10595798, "name": "BATH CABINET PVC FOSA SET SORA-60", "dept": "Sanitary Ware", "qty": 1, "value": 2431532, "sold": true}, {"no": 8, "code": 10605307, "name": "SLOW JUICER GREEN H410 H70ST-BES02FG", "dept": "Appliances", "qty": 0, "value": 0, "sold": false}, {"no": 9, "code": 10615197, "name": "ROBOT VACUUM CLEANER AUTO EMPTY", "dept": "Cleaning Appliances", "qty": 0, "value": 0, "sold": false}, {"no": 10, "code": 10629757, "name": "PATIOLA CAST ALU BACKLESS BENCH 2 METERS", "dept": "Outdoor Comfort", "qty": 0, "value": 0, "sold": false}, {"no": 11, "code": 10630919, "name": "MOTORIZED SMART TREADMILL 2 HP 50P", "dept": "Sports", "qty": 0, "value": 0, "sold": false}, {"no": 12, "code": 10631327, "name": "4 IN 1 VACUUM FLOOR CLEANER", "dept": "Cleaning Appliances", "qty": 0, "value": 0, "sold": false}, {"no": 13, "code": 10633373, "name": "ROMA UMBRELLA SQ 300X300X240CM LED BASE", "dept": "Outdoor Comfort", "qty": 1, "value": 6485586, "sold": true}, {"no": 14, "code": 10636821, "name": "COOLER MAXCOLD 94L NAVY 50003", "dept": "Outdoor Living", "qty": 0, "value": 0, "sold": false}, {"no": 15, "code": 10641600, "name": "FLAME COMMERCIAL COOKER 4B W/ SIDE", "dept": "Outdoor Living", "qty": 0, "value": 0, "sold": false}, {"no": 16, "code": 10683619, "name": "SMART MOTORIZED TREADMILL 1.25HP 15P V2", "dept": "Sports", "qty": 0, "value": 0, "sold": false}, {"no": 17, "code": 10690675, "name": "CABINET WRKSHP W/WHEELS 100X50X180CM BLK", "dept": "Locker, Cabinet, & Racking", "qty": 0, "value": 0, "sold": false}, {"no": 18, "code": 10691125, "name": "AIR COOLER 3500CMH WHT 40L 350W KRISBOW", "dept": "Fans & Air Treatment", "qty": 1, "value": 4053153, "sold": true}, {"no": 19, "code": 10706499, "name": "HB ROSEBROOK ALU WICKER DINING SET 7PC", "dept": "Outdoor Comfort", "qty": 0, "value": 0, "sold": false}, {"no": 20, "code": 10707910, "name": "LUGGAGE SMART ELECTRIC W/STEADYBASE", "dept": "Travels, Seasonal, Baby & Kids", "qty": 0, "value": 0, "sold": false}], "table1Total": {"qty": 3, "value": 12970271, "sold": 3, "txns": 3}, "table2": [{"code": 10595798, "name": "BATH CABINET PVC FOSA SET SORA-60", "qty": 1, "value": 2431532, "txns": [{"nik": 180811, "name": "RULI SAPARINDA", "date": "2026-12-14", "dateLabel": "14 Des 2026", "qty": 1, "value": 2431532}]}, {"code": 10633373, "name": "ROMA UMBRELLA SQ 300X300X240CM LED BASE", "qty": 1, "value": 6485586, "txns": [{"nik": 190801, "name": "DEDE HERI HERDIANA", "date": "2026-12-14", "dateLabel": "14 Des 2026", "qty": 1, "value": 6485586}]}, {"code": 10691125, "name": "AIR COOLER 3500CMH WHT 40L 350W KRISBOW", "qty": 1, "value": 4053153, "txns": [{"nik": 157470, "name": "MUHAMAD SAMSUL MUARIP", "date": "2026-07-12", "dateLabel": "12 Jul 2026", "qty": 1, "value": 4053153}]}], "cctvItems": [{"code": 10682877, "name": "WIFI IP CAMERA OUTDOOR PTZ G15 4MP"}, {"code": 10686866, "name": "WIFI IP CAMERA PTZ Z3 3MP"}, {"code": 10687760, "name": "SHOPPING BAG AZKO LITE CARRY"}], "cashiers": [{"nik": 99822, "name": "NONENG NURLELA", "cells": {"10682877": [6, 2972430], "10686866": [7, 1891260], "10687760": [111, 589965]}, "tq": 124, "tv": 5453655, "share": 54.4}, {"nik": 178003, "name": "DENY AGUNG GUMILAR", "cells": {"10682877": [1, 495405], "10686866": [3, 810540], "10687760": [81, 430516]}, "tq": 85, "tv": 1736461, "share": 17.3}, {"nik": 200480, "name": "VINA YULIANA", "cells": {"10682877": [3, 1486216], "10686866": [3, 810540], "10687760": [100, 531502]}, "tq": 106, "tv": 2828258, "share": 28.2}], "focusTotal": {"qty": 315, "value": 10018374}};
+const DATA = {"sid": "12uiqWFeEquf_kbEOyxsRnKSKLGViIYMk9r4a0zYOAFo", "meta": {"table1": [{"no": 1, "code": 294134, "name": "STORAGE 4 SHELF RACK 180X60X200CM YLWBLU", "dept": "Locker, Cabinet, & Racking"}, {"no": 2, "code": 313208, "name": "AWNING RETRACTABLE 395X250CM RED MAROON", "dept": "Outdoor Comfort"}, {"no": 3, "code": 10331834, "name": "MISTY FAN 26INC 60L 305W", "dept": "Fans & Air Treatment"}, {"no": 4, "code": 10487724, "name": "SLOW JUICER CHARCOAL H310A-BEC04CL", "dept": "Appliances"}, {"no": 5, "code": 10530500, "name": "FIRE SAFE METACEL MC-40PR BLACK", "dept": "Safes, Office, & Security Systems"}, {"no": 6, "code": 10573472, "name": "MULTI GYM 60KG HRGYM80L 3COL", "dept": "Sports"}, {"no": 7, "code": 10595798, "name": "BATH CABINET PVC FOSA SET SORA-60", "dept": "Sanitary Ware"}, {"no": 8, "code": 10605307, "name": "SLOW JUICER GREEN H410 H70ST-BES02FG", "dept": "Appliances"}, {"no": 9, "code": 10615197, "name": "ROBOT VACUUM CLEANER AUTO EMPTY", "dept": "Cleaning Appliances"}, {"no": 10, "code": 10629757, "name": "PATIOLA CAST ALU BACKLESS BENCH 2 METERS", "dept": "Outdoor Comfort"}, {"no": 11, "code": 10630919, "name": "MOTORIZED SMART TREADMILL 2 HP 50P", "dept": "Sports"}, {"no": 12, "code": 10631327, "name": "4 IN 1 VACUUM FLOOR CLEANER", "dept": "Cleaning Appliances"}, {"no": 13, "code": 10633373, "name": "ROMA UMBRELLA SQ 300X300X240CM LED BASE", "dept": "Outdoor Comfort"}, {"no": 14, "code": 10636821, "name": "COOLER MAXCOLD 94L NAVY 50003", "dept": "Outdoor Living"}, {"no": 15, "code": 10641600, "name": "FLAME COMMERCIAL COOKER 4B W/ SIDE", "dept": "Outdoor Living"}, {"no": 16, "code": 10683619, "name": "SMART MOTORIZED TREADMILL 1.25HP 15P V2", "dept": "Sports"}, {"no": 17, "code": 10690675, "name": "CABINET WRKSHP W/WHEELS 100X50X180CM BLK", "dept": "Locker, Cabinet, & Racking"}, {"no": 18, "code": 10691125, "name": "AIR COOLER 3500CMH WHT 40L 350W KRISBOW", "dept": "Fans & Air Treatment"}, {"no": 19, "code": 10706499, "name": "HB ROSEBROOK ALU WICKER DINING SET 7PC", "dept": "Outdoor Comfort"}, {"no": 20, "code": 10707910, "name": "LUGGAGE SMART ELECTRIC W/STEADYBASE", "dept": "Travels, Seasonal, Baby & Kids"}], "cctvItems": [{"code": 10682877, "name": "WIFI IP CAMERA OUTDOOR PTZ G15 4MP"}, {"code": 10686866, "name": "WIFI IP CAMERA PTZ Z3 3MP"}, {"code": 10687760, "name": "SHOPPING BAG AZKO LITE CARRY"}], "cashiers": [{"nik": 99822, "name": "NONENG NURLELA"}, {"nik": 178003, "name": "DENY AGUNG GUMILAR"}, {"nik": 200480, "name": "VINA YULIANA"}]}, "fallback": {"table1": [{"no": 1, "code": 294134, "name": "STORAGE 4 SHELF RACK 180X60X200CM YLWBLU", "dept": "Locker, Cabinet, & Racking", "qty": 0, "value": 0, "sold": false}, {"no": 2, "code": 313208, "name": "AWNING RETRACTABLE 395X250CM RED MAROON", "dept": "Outdoor Comfort", "qty": 0, "value": 0, "sold": false}, {"no": 3, "code": 10331834, "name": "MISTY FAN 26INC 60L 305W", "dept": "Fans & Air Treatment", "qty": 0, "value": 0, "sold": false}, {"no": 4, "code": 10487724, "name": "SLOW JUICER CHARCOAL H310A-BEC04CL", "dept": "Appliances", "qty": 0, "value": 0, "sold": false}, {"no": 5, "code": 10530500, "name": "FIRE SAFE METACEL MC-40PR BLACK", "dept": "Safes, Office, & Security Systems", "qty": 0, "value": 0, "sold": false}, {"no": 6, "code": 10573472, "name": "MULTI GYM 60KG HRGYM80L 3COL", "dept": "Sports", "qty": 0, "value": 0, "sold": false}, {"no": 7, "code": 10595798, "name": "BATH CABINET PVC FOSA SET SORA-60", "dept": "Sanitary Ware", "qty": 1, "value": 2431532, "sold": true}, {"no": 8, "code": 10605307, "name": "SLOW JUICER GREEN H410 H70ST-BES02FG", "dept": "Appliances", "qty": 0, "value": 0, "sold": false}, {"no": 9, "code": 10615197, "name": "ROBOT VACUUM CLEANER AUTO EMPTY", "dept": "Cleaning Appliances", "qty": 0, "value": 0, "sold": false}, {"no": 10, "code": 10629757, "name": "PATIOLA CAST ALU BACKLESS BENCH 2 METERS", "dept": "Outdoor Comfort", "qty": 0, "value": 0, "sold": false}, {"no": 11, "code": 10630919, "name": "MOTORIZED SMART TREADMILL 2 HP 50P", "dept": "Sports", "qty": 0, "value": 0, "sold": false}, {"no": 12, "code": 10631327, "name": "4 IN 1 VACUUM FLOOR CLEANER", "dept": "Cleaning Appliances", "qty": 0, "value": 0, "sold": false}, {"no": 13, "code": 10633373, "name": "ROMA UMBRELLA SQ 300X300X240CM LED BASE", "dept": "Outdoor Comfort", "qty": 1, "value": 6485586, "sold": true}, {"no": 14, "code": 10636821, "name": "COOLER MAXCOLD 94L NAVY 50003", "dept": "Outdoor Living", "qty": 0, "value": 0, "sold": false}, {"no": 15, "code": 10641600, "name": "FLAME COMMERCIAL COOKER 4B W/ SIDE", "dept": "Outdoor Living", "qty": 0, "value": 0, "sold": false}, {"no": 16, "code": 10683619, "name": "SMART MOTORIZED TREADMILL 1.25HP 15P V2", "dept": "Sports", "qty": 0, "value": 0, "sold": false}, {"no": 17, "code": 10690675, "name": "CABINET WRKSHP W/WHEELS 100X50X180CM BLK", "dept": "Locker, Cabinet, & Racking", "qty": 0, "value": 0, "sold": false}, {"no": 18, "code": 10691125, "name": "AIR COOLER 3500CMH WHT 40L 350W KRISBOW", "dept": "Fans & Air Treatment", "qty": 1, "value": 4053153, "sold": true}, {"no": 19, "code": 10706499, "name": "HB ROSEBROOK ALU WICKER DINING SET 7PC", "dept": "Outdoor Comfort", "qty": 0, "value": 0, "sold": false}, {"no": 20, "code": 10707910, "name": "LUGGAGE SMART ELECTRIC W/STEADYBASE", "dept": "Travels, Seasonal, Baby & Kids", "qty": 0, "value": 0, "sold": false}], "table1Total": {"qty": 3, "value": 12970271, "sold": 3, "txns": 3}, "table2": [{"code": 10595798, "name": "BATH CABINET PVC FOSA SET SORA-60", "qty": 1, "value": 2431532, "txns": [{"nik": 180811, "name": "RULI SAPARINDA", "dateLabel": "14 Des 2026", "qty": 1, "value": 2431532}]}, {"code": 10633373, "name": "ROMA UMBRELLA SQ 300X300X240CM LED BASE", "qty": 1, "value": 6485586, "txns": [{"nik": 190801, "name": "DEDE HERI HERDIANA", "dateLabel": "14 Des 2026", "qty": 1, "value": 6485586}]}, {"code": 10691125, "name": "AIR COOLER 3500CMH WHT 40L 350W KRISBOW", "qty": 1, "value": 4053153, "txns": [{"nik": 157470, "name": "MUHAMAD SAMSUL MUARIP", "dateLabel": "12 Jul 2026", "qty": 1, "value": 4053153}]}], "cctvItems": [{"code": 10682877, "name": "WIFI IP CAMERA OUTDOOR PTZ G15 4MP"}, {"code": 10686866, "name": "WIFI IP CAMERA PTZ Z3 3MP"}, {"code": 10687760, "name": "SHOPPING BAG AZKO LITE CARRY"}], "cashiers": [{"nik": 99822, "name": "NONENG NURLELA", "cells": {"10682877": [6, 2972430], "10686866": [7, 1891260], "10687760": [111, 589965]}, "tq": 124, "tv": 5453655, "share": 54.4}, {"nik": 178003, "name": "DENY AGUNG GUMILAR", "cells": {"10682877": [1, 495405], "10686866": [3, 810540], "10687760": [81, 430516]}, "tq": 85, "tv": 1736461, "share": 17.3}, {"nik": 200480, "name": "VINA YULIANA", "cells": {"10682877": [3, 1486216], "10686866": [3, 810540], "10687760": [100, 531502]}, "tq": 106, "tv": 2828258, "share": 28.2}], "focusTotal": {"qty": 315, "value": 10018374}}};
 const rp = n => "Rp" + new Intl.NumberFormat("id-ID").format(n);
 const qty = n => new Intl.NumberFormat("id-ID").format(n);
 const share = n => n.toFixed(1).replace(".", ",") + "%";
+const MONTHS = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
 
-// KPI
-const t1 = DATA.table1Total;
-const kpis = [
-  { label: "Item Terjual", value: qty(t1.sold) + " / 20", note: "Big item yang ada transaksi" },
-  { label: "Unit Terjual", value: qty(t1.qty), note: "Seluruh big item" },
-  { label: "Nilai Penjualan", value: rp(t1.value), note: "Seluruh big item" },
-  { label: "Transaksi Tercatat", value: qty(t1.txns), note: "Penjualan big item terjual" }
-];
-document.getElementById("kpis").innerHTML = kpis.map(k =>
-  `<div class="kpi"><div class="label">${k.label}</div><div class="value">${k.value}</div><div class="note">${k.note}</div></div>`
-).join("");
-
-// Tabel 1
-document.getElementById("big-body").innerHTML = DATA.table1.map(it => `
-  <tr class="${it.sold ? "" : "zero"}">
-    <td class="num">${it.no}</td>
-    <td class="num code">${it.code}</td>
-    <td class="text namecell">${it.name}</td>
-    <td class="text" style="white-space:normal;color:var(--muted)">${it.dept}</td>
-    <td class="num">${qty(it.qty)}</td>
-    <td class="num">${rp(it.value)}</td>
-    <td class="text">${it.sold ? '<span class="badge sold">Terjual</span>' : '<span class="badge zero">Belum terjual</span>'}</td>
-  </tr>`).join("");
-document.getElementById("big-foot").innerHTML = `
-  <tr>
-    <td class="text" colspan="4">Total 20 Big Item</td>
-    <td class="num">${qty(t1.qty)}</td>
-    <td class="num">${rp(t1.value)}</td>
-    <td class="num">${t1.sold} item</td>
-  </tr>`;
-
-// Tabel 2
-let rows2 = "";
-DATA.table2.forEach(g => {
-  rows2 += `<tr class="group">
-    <td class="text">${g.code} &middot; ${g.name}</td>
-    <td class="text">&nbsp;</td>
-    <td class="num">${qty(g.qty)}</td>
-    <td class="num">${rp(g.value)}</td>
-    <td class="num share">100,0%</td>
-  </tr>`;
-  g.txns.forEach(t => {
-    const name = t.name === "NONAME" ? "(tanpa nama)" : t.name;
-    rows2 += `<tr class="txn">
-      <td class="text">${name}<span class="nik">${t.nik ?? "-"}</span></td>
-      <td class="text date">${t.dateLabel}</td>
-      <td class="num">${qty(t.qty)}</td>
-      <td class="num">${rp(t.value)}</td>
-      <td class="num share">${g.value > 0 ? share(t.value / g.value * 100) : "-"}</td>
-    </tr>`;
+/* ---------- Agregasi dari baris mentah ---------- */
+function aggregate(rows){
+  const pos = rows.filter(r => (r.qty||0) > 0);
+  const t1 = DATA.meta.table1.map(m => {
+    const s = pos.filter(r => r.code === m.code);
+    const q = s.reduce((a,r)=>a+r.qty,0), v = s.reduce((a,r)=>a+r.total,0);
+    return {...m, qty:q, value:v, sold: s.length>0};
   });
-});
-document.getElementById("sold-body").innerHTML = rows2;
+  const t1Total = {
+    qty: t1.reduce((a,x)=>a+x.qty,0), value: t1.reduce((a,x)=>a+x.value,0),
+    sold: t1.filter(x=>x.sold).length, txns: pos.filter(r=>t1.some(x=>x.code===r.code&&x.sold)).length
+  };
+  const t2 = [];
+  t1.filter(x=>x.sold).forEach(x=>{
+    const s = pos.filter(r=>r.code===x.code)
+      .sort((a,b)=>String(a.dateSort).localeCompare(String(b.dateSort)));
+    const txns = s.map(r=>({nik:r.nik,name:r.name,dateLabel:r.dateLabel,qty:r.qty,value:r.total}));
+    t2.push({code:x.code,name:x.name,qty:x.qty,value:x.value,txns});
+  });
+  // gviz dapat mengosongkan sel tanggal berformat teks; pulihkan dari data cadangan terakhir
+  t2.forEach(g=>{
+    const fg = (DATA.fallback.table2||[]).find(f=>f.code===g.code);
+    if(!fg) return;
+    g.txns.forEach(t=>{
+      if(t.dateLabel && t.dateLabel !== "-") return;
+      const f = fg.txns.find(x=>x.nik===t.nik || x.value===t.value);
+      if(f) t.dateLabel = f.dateLabel;
+    });
+  });
+  const cashiers = DATA.meta.cashiers.map(cm=>{
+    const cells = {};
+    DATA.meta.cctvItems.forEach(it=>{
+      const s = pos.filter(r=>r.nik===cm.nik && r.code===it.code);
+      cells[String(it.code)] = [s.reduce((a,r)=>a+r.qty,0), s.reduce((a,r)=>a+r.total,0)];
+    });
+    const tq = Object.values(cells).reduce((a,c)=>a+c[0],0);
+    const tv = Object.values(cells).reduce((a,c)=>a+c[1],0);
+    return {...cm, cells, tq, tv};
+  });
+  const ftq = cashiers.reduce((a,c)=>a+c.tq,0), ftv = cashiers.reduce((a,c)=>a+c.tv,0);
+  cashiers.forEach(c=>c.share = ftv>0 ? +(c.tv/ftv*100).toFixed(1) : 0);
+  return {table1:t1, table1Total:t1Total, table2:t2, cctvItems:DATA.meta.cctvItems,
+          cashiers, focusTotal:{qty:ftq,value:ftv}};
+}
 
-// Tabel 3: matriks kasir x kategori item
-const mTop = document.getElementById("m-top");
-const mSub = document.getElementById("m-sub");
-mTop.innerHTML = `<th rowspan="2" class="text">Kasir (Kode &middot; Nama)</th>` +
-  DATA.cctvItems.map(it => `<th colspan="2" class="group text">${it.code}<br><span style="font-weight:500;font-size:11.5px;color:var(--muted)">${it.name}</span></th>`).join("") +
-  `<th colspan="2" class="group text">Total Kasir</th><th rowspan="2" class="num">Porsi Nilai</th>`;
-mSub.innerHTML = DATA.cctvItems.map(() => `<th class="sub num">Qty</th><th class="sub num">Sales</th>`).join("") +
-  `<th class="sub num">Qty</th><th class="sub num">Sales</th>`;
-document.getElementById("m-body").innerHTML = DATA.cashiers.map(c => `
-  <tr>
-    <td class="text namecell">${c.name}<span class="nik">${c.nik}</span></td>
-    ${DATA.cctvItems.map(it => { const [q, v] = c.cells[String(it.code)];
-      return `<td class="num">${qty(q)}</td><td class="num">${rp(v)}</td>`; }).join("")}
-    <td class="num">${qty(c.tq)}</td><td class="num">${rp(c.tv)}</td>
-    <td class="num share">${share(c.share)}</td>
-  </tr>`).join("");
-const fq = DATA.focusTotal.qty, fv = DATA.focusTotal.value;
-document.getElementById("m-foot").innerHTML = `<tr>
-  <td class="text">Total Fokus Kasir</td>
-  ${DATA.cctvItems.map(it => {
-    const col = DATA.cashiers.map(c => c.cells[String(it.code)]);
-    const q = col.reduce((s, x) => s + x[0], 0), v = col.reduce((s, x) => s + x[1], 0);
-    return `<td class="num">${qty(q)}</td><td class="num">${rp(v)}</td>`;
-  }).join("")}
-  <td class="num">${qty(fq)}</td><td class="num">${rp(fv)}</td>
-  <td class="num share">100,0%</td>
-</tr>`;
+/* ---------- Render ---------- */
+function render(d){
+  const t1 = d.table1Total;
+  document.getElementById("kpis").innerHTML = [
+    {label:"Item Terjual", value:qty(t1.sold)+" / 20", note:"Big item yang ada transaksi"},
+    {label:"Unit Terjual", value:qty(t1.qty), note:"Seluruh big item"},
+    {label:"Nilai Penjualan", value:rp(t1.value), note:"Seluruh big item"},
+    {label:"Transaksi Tercatat", value:qty(t1.txns), note:"Penjualan big item terjual"}
+  ].map(k=>`<div class="kpi"><div class="label">${k.label}</div><div class="value">${k.value}</div><div class="note">${k.note}</div></div>`).join("");
+
+  document.getElementById("big-body").innerHTML = d.table1.map(it=>`
+    <tr class="${it.sold?"":"zero"}">
+      <td class="num">${it.no}</td><td class="num code">${it.code}</td>
+      <td class="text namecell">${it.name}</td>
+      <td class="text" style="white-space:normal;color:var(--muted)">${it.dept}</td>
+      <td class="num">${qty(it.qty)}</td><td class="num">${rp(it.value)}</td>
+      <td class="text">${it.sold?'<span class="badge sold">Terjual</span>':'<span class="badge zero">Belum terjual</span>'}</td>
+    </tr>`).join("");
+  document.getElementById("big-foot").innerHTML = `
+    <tr><td class="text" colspan="4">Total 20 Big Item</td>
+    <td class="num">${qty(t1.qty)}</td><td class="num">${rp(t1.value)}</td><td class="num">${t1.sold} item</td></tr>`;
+
+  let rows2 = "";
+  d.table2.forEach(g=>{
+    rows2 += `<tr class="group"><td class="text">${g.code} &middot; ${g.name}</td><td class="text">&nbsp;</td>
+      <td class="num">${qty(g.qty)}</td><td class="num">${rp(g.value)}</td><td class="num share">100,0%</td></tr>`;
+    g.txns.forEach(t=>{
+      const name = t.name === "NONAME" ? "(tanpa nama)" : t.name;
+      const porsi = g.value>0 ? share(t.value/g.value*100) : "-";
+      rows2 += `<tr class="txn">
+        <td class="text">${name}<span class="nik">${t.nik ?? "-"}</span></td>
+        <td class="text date">${t.dateLabel}</td>
+        <td class="num">${qty(t.qty)}</td><td class="num">${rp(t.value)}</td><td class="num share">${porsi}</td></tr>`;
+    });
+  });
+  document.getElementById("sold-body").innerHTML = rows2;
+
+  const mTop = document.getElementById("m-top"), mSub = document.getElementById("m-sub");
+  mTop.innerHTML = `<th rowspan="2" class="text">Kasir (Kode &middot; Nama)</th>` +
+    d.cctvItems.map(it=>`<th colspan="2" class="group text">${it.code}<br><span style="font-weight:500;font-size:11.5px;color:var(--muted)">${it.name}</span></th>`).join("") +
+    `<th colspan="2" class="group text">Total Kasir</th><th rowspan="2" class="num">Porsi Nilai</th>`;
+  mSub.innerHTML = d.cctvItems.map(()=>`<th class="sub num">Qty</th><th class="sub num">Sales</th>`).join("") +
+    `<th class="sub num">Qty</th><th class="sub num">Sales</th>`;
+  document.getElementById("m-body").innerHTML = d.cashiers.map(c=>`
+    <tr><td class="text namecell">${c.name}<span class="nik">${c.nik}</span></td>
+    ${d.cctvItems.map(it=>{const [q,v]=c.cells[String(it.code)];return `<td class="num">${qty(q)}</td><td class="num">${rp(v)}</td>`;}).join("")}
+    <td class="num">${qty(c.tq)}</td><td class="num">${rp(c.tv)}</td><td class="num share">${share(c.share)}</td></tr>`).join("");
+  document.getElementById("m-foot").innerHTML = `<tr><td class="text">Total Fokus Kasir</td>
+    ${d.cctvItems.map(it=>{
+      const col=d.cashiers.map(c=>c.cells[String(it.code)]);
+      return `<td class="num">${qty(col.reduce((a,x)=>a+x[0],0))}</td><td class="num">${rp(col.reduce((a,x)=>a+x[1],0))}</td>`;}).join("")}
+    <td class="num">${qty(d.focusTotal.qty)}</td><td class="num">${rp(d.focusTotal.value)}</td><td class="num share">100,0%</td></tr>`;
+}
+
+/* ---------- Pemuatan data langsung (JSONP gviz) ---------- */
+let timer = null;
+function setBadge(online, text){
+  const b = document.getElementById("liveBadge");
+  b.className = "live-badge " + (online ? "on" : "off");
+  document.getElementById("badgeText").textContent = text;
+  document.getElementById("banner").style.display = online ? "none" : "block";
+}
+function stamp(){
+  const now = new Date();
+  document.getElementById("stamp").textContent = "Pembaruan terakhir: " +
+    now.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});
+}
+function gvizRows(payload){
+  const cols = payload.table.cols.map(c=>c.label);
+  const idx = name => cols.indexOf(name);
+  const iNik=idx("Kode Sales"), iName=idx("Nama Sales"), iDate=idx("Tanggal"),
+        iCode=idx("Stockcode"), iItem=idx("Nama Barang"), iQty=idx("Qty"), iTot=idx("Total");
+  return payload.table.rows.map(r=>{
+    const c = r.c;
+    const cv = i => c[i] == null ? null : c[i].v;
+    let dateLabel = "-", dateSort = "";
+    const dv = cv(iDate);
+    if (typeof dv === "string" && dv.startsWith("Date(")){
+      const m = dv.match(/Date\((\d+),(\d+),(\d+)/);
+      if (m){ const y=+m[1], mo=+m[2]+1, d=+m[3];
+        dateLabel = `${d} ${MONTHS[mo-1]} ${y}`; dateSort = `${y}-${String(mo).padStart(2,"0")}-${String(d).padStart(2,"0")}`; }
+    } else if (dv != null){ dateLabel = String(dv); dateSort = String(dv); }
+    return { nik: cv(iNik), name: cv(iName) || "", dateLabel, dateSort,
+             code: cv(iCode) == null ? null : Math.round(cv(iCode)),
+             itemName: cv(iItem), qty: cv(iQty) || 0, total: cv(iTot) || 0 };
+  });
+}
+function loadLive(){
+  if (window.__loading) return Promise.resolve(false);
+  window.__loading = true;
+  return new Promise((resolve)=>{
+    const cb = "__gviz_cb_" + Date.now();
+    window.google = window.google || {};
+    window.google.visualization = { Query: {} };
+    window.google.visualization.Query.setResponse = function(payload){
+      try{
+        const rows = gvizRows(payload);
+        render(aggregate(rows));
+        setBadge(true, "Data langsung dari spreadsheet");
+        stamp();
+      }catch(e){ console.error(e); render(DATA.fallback); setBadge(false, "Mode data cadangan"); }
+      window.__loading = false;
+      resolve(true);
+    };
+    const s = document.createElement("script");
+    const url = "https://docs.google.com/spreadsheets/d/" + DATA.sid +
+      "/gviz/tq?tqx=out:json&sheet=COPAS%20SID&tq=select%20A%2CB%2CC%2CE%2CF%2CH%2CL&_=" + Date.now();
+    s.src = url;
+    const to = setTimeout(()=>{
+      s.remove(); delete window[cb]; window.__loading = false;
+      render(DATA.fallback); setBadge(false, "Mode data cadangan"); resolve(false);
+    }, 12000);
+    s.onerror = ()=>{ clearTimeout(to); s.remove(); window.__loading = false;
+      render(DATA.fallback); setBadge(false, "Mode data cadangan"); resolve(false); };
+    s.onload = ()=>{ clearTimeout(to); s.remove(); };
+    document.head.appendChild(s);
+  });
+}
+
+/* ---------- Tombol Input Data SID membuka spreadsheet langsung ---------- */
+document.getElementById("reloadBtn").addEventListener("click", loadLive);
+
+render(DATA.fallback);
+loadLive();
+timer = setInterval(loadLive, 10000);
 </script>
 </body>
 </html>
